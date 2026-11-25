@@ -45,9 +45,9 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-6">
           {/* Logo col */}
           <div className="col-span-2 md:col-span-1">
-            <a href="/" className="inline-flex items-center gap-2">
+            <Link href="/" className="inline-flex items-center gap-2">
               <Image src="/cxgrdlogo.png" alt="cxgrd" width={28} height={28} className="rounded-md" />
-            </a>
+            </Link>
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
               Architecture-aware guardrails for AI-assisted development.
             </p>
@@ -109,16 +109,6 @@ export function Footer() {
             © {new Date().getFullYear()} cxgrd. All rights reserved.
           </p>
         </div>
-      </div>
-      
-      {/* Giant clipped wordmark */}
-      <div className="relative h-[9vw] min-h-[48px] max-h-[140px] overflow-hidden">
-        <h2
-          aria-hidden="true"
-          className="absolute left-1/2 top-0 -translate-x-1/2 select-none whitespace-nowrap text-[20vw] font-bold leading-none tracking-tight text-white/5 md:text-[16vw]"
-        >
-          CXGRD
-        </h2>
       </div>
     </footer>
   );

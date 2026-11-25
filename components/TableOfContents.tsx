@@ -16,25 +16,27 @@ export function TableOfContents() {
 
   // Rebuild the heading list whenever the route changes
   useEffect(() => {
-    const container = document.getElementById('docs-content')
-    if (!container) {
-      setHeadings([])
-      return
-    }
+    queueMicrotask(() => {
+      const container = document.getElementById('docs-content')
+      if (!container) {
+        setHeadings([])
+        return
+      }
 
-    const elements = Array.from(
-      container.querySelectorAll('h2, h3')
-    ) as HTMLElement[]
+      const elements = Array.from(
+        container.querySelectorAll<HTMLElement>('h2, h3')
+      )
 
-    setHeadings(
-      elements
-        .filter((el) => el.id)
-        .map((el) => ({
-          id: el.id,
-          text: el.textContent ?? '',
-          level: el.tagName === 'H3' ? 3 : 2,
-        }))
-    )
+      setHeadings(
+        elements
+          .filter((el) => el.id)
+          .map((el) => ({
+            id: el.id,
+            text: el.textContent ?? '',
+            level: el.tagName === 'H3' ? 3 : 2,
+          }))
+      )
+    })
   }, [pathname])
 
   // Scrollspy: highlight whichever heading is currently in view
