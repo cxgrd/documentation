@@ -37,6 +37,9 @@ Compiler verification is currently supported for TypeScript, Python, and Rust.
 
 `--head` — Head ref for merge-base changed-file detection
 
+When the CI post request fails, it retries transient failures up to three times with a 10 second request timeout, and fails instead of 
+exiting successfully unless GitHub confirms the commit status. Retries use an idempotency key to avoid duplicate audit events
+
 ## Example output
 
 ```bash
