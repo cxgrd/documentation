@@ -8,8 +8,10 @@ Analyze the blast radius of a planned change.
 cxgrd input "description of the change"
 ```
  
-Before touching any code, describe what you're planning to change. CXGRD will tell you every file that will be affected, why it's affected, 
-and how severe the impact is.
+Before touching any code, describe what you're planning to change. CXGRD uses the dependency graph to identify files to review and estimate risk.
+An import or dependency edge is only a possible impact: it does not prove that the dependent file uses the changed behavior or needs edits.
+Direct impact counts files with a dependency edge to a change target; transitive impact counts files reached through another dependent.
+Both counts describe graph relationships, not confirmed code changes. Inspect imports and usages to decide whether a dependent needs edits.
  
 ## Options
 
@@ -43,26 +45,26 @@ PS C:\Users\name\project1> cxgrd input "removing oauth.py"
    Transitive impact: 8 file(s)
    Total affected: 9 file(s)
 
-   Top affected files:
+   Top files to review:
 
     CRITICAL  app/github_client.py
-      └─ Depends on auth.py (direct)
+      └─ Depends on auth.py; this link alone does not show whether changes are needed (direct dependency)
     HIGH  app/analyzer/static.py
-      └─ Depends on github_client.py (transitive, depth: 2)
+      └─ Depends on github_client.py; this link alone does not show whether changes are needed (transitive dependency, depth: 2)
     HIGH  app/web.py
-      └─ Depends on github_client.py (transitive, depth: 2)
+      └─ Depends on github_client.py; this link alone does not show whether changes are needed (transitive dependency, depth: 2)
     MEDIUM  app/reviewer.py
-      └─ Depends on static.py (transitive, depth: 3)
+      └─ Depends on static.py; this link alone does not show whether changes are needed (transitive dependency, depth: 3)
     MEDIUM  app/webhook.py
-      └─ Depends on reviewer.py (transitive, depth: 3)
+      └─ Depends on reviewer.py; this link alone does not show whether changes are needed (transitive dependency, depth: 3)
     MEDIUM  app/main.py
-      └─ Depends on web.py (transitive, depth: 3)
+      └─ Depends on web.py; this link alone does not show whether changes are needed (transitive dependency, depth: 3)
     MEDIUM  tests/test_webhook.py
-      └─ Depends on main.py (transitive, depth: 2)
+      └─ Depends on main.py; this link alone does not show whether changes are needed (transitive dependency, depth: 2)
     LOW  tests/test_analyzer.py
-      └─ Depends on static.py (transitive, depth: 3)
+      └─ Depends on static.py; this link alone does not show whether changes are needed (transitive dependency, depth: 3)
     LOW  tests/test_reviewer.py
-      └─ Depends on reviewer.py (transitive, depth: 3)
+      └─ Depends on reviewer.py; this link alone does not show whether changes are needed (transitive dependency, depth: 3)
 
 
 ▶ Change Classification
@@ -75,8 +77,8 @@ PS C:\Users\name\project1> cxgrd input "removing oauth.py"
 ▶ Recommendations
 ─────────────────
 
-   ⚠️  1 critical file(s) impacted — review carefully
-   ✓ Run tests for directly affected modules
+  1 critical-risk file(s) in dependency paths — verify whether they use changed behavior
+  ✓ Run tests for changed targets and review dependent files for compatibility
 
 ✓ Blast radius analysis saved to history
 ```
